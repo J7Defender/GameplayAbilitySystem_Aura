@@ -11,6 +11,11 @@ class WiredRdTask;
 
 namespace detail
 {
+#ifdef _MSC_VER
+#pragma warning(push)
+// MSVC reports RD's virtual-inheritance dominance as C4250.
+#pragma warning(disable : 4250)
+#endif
 template <typename T, typename S = Polymorphic<T>>
 class WiredRdTaskImpl : public RdReactiveBase
 {
@@ -68,4 +73,7 @@ public:
 }	 // namespace detail
 }	 // namespace rd
 
+#ifdef _MSC_VER
+#pragma warning(pop)
+#endif
 #endif	  // RD_CPP_WIREDRDTASKIMPL_H
