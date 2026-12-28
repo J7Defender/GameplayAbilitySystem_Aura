@@ -36,6 +36,7 @@ public:
 	FGameplayTag Attributes_Resistance_Fire;
 	FGameplayTag Attributes_Resistance_Lightning;
 	FGameplayTag Attributes_Resistance_Arcane;
+	FGameplayTag Attributes_Resistance_Ice;
 	FGameplayTag Attributes_Resistance_Physical;
 
 	FGameplayTag InputTag_LMB;
@@ -49,6 +50,7 @@ public:
 	FGameplayTag Damage_Fire;
 	FGameplayTag Damage_Lightning;
 	FGameplayTag Damage_Arcane;
+	FGameplayTag Damage_Ice;
 	FGameplayTag Damage_Physical;
 
 	FGameplayTag Abilities_Attack;
@@ -70,3 +72,4 @@ public:
 private:
     static FAuraGameplayTags GameplayTags;
 };
+

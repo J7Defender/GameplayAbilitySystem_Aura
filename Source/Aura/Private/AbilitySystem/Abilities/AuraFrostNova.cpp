@@ -19,6 +19,7 @@ UAuraFrostNova::UAuraFrostNova()
 {
 	NetExecutionPolicy = EGameplayAbilityNetExecutionPolicy::ServerOnly;
 	CostGameplayEffectClass = UAuraFrostNovaCost::StaticClass();
+	DamageTypes.Add(FAuraGameplayTags::Get().Damage_Ice, FScalableFloat(8.f));
 }
 
 void UAuraFrostNova::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
