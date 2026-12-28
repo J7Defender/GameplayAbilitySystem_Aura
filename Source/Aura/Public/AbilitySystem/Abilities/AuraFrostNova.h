@@ -30,3 +30,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Frost Nova", meta = (ClampMin = "0.0"))
 	float FrostNovaRadius = 400.f;
 };
+UCLASS()
+class AURA_API UAuraFrostNovaChill : public UGameplayEffect
+{
+	GENERATED_BODY()
+public:
+	UAuraFrostNovaChill();
+};

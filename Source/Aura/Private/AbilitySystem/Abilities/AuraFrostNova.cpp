@@ -4,6 +4,7 @@
 #include "AbilitySystem/AuraAbilitySystemLibrary.h"
 #include "AbilitySystem/AuraAttributeSet.h"
 #include "AbilitySystemBlueprintLibrary.h"
+#include "AuraGameplayTags.h"
 
 UAuraFrostNovaCost::UAuraFrostNovaCost()
 {
@@ -45,8 +46,19 @@ void UAuraFrostNova::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 			UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Target))
 		{
 			CauseDamage(Target);
+			if (UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Target))
+			{
+				TargetASC->ApplyGameplayEffectToSelf(NewObject<UAuraFrostNovaChill>(this), 1.f, TargetASC->MakeEffectContext());
+			}
 		}
 	}
 
 	EndAbility(Handle, ActorInfo, ActivationInfo, true, false);
 }
+UAuraFrostNovaChill::UAuraFrostNovaChill()
+{
+	DurationPolicy = EGameplayEffectDurationType::HasDuration;
+	DurationMagnitude = FGameplayEffectModifierMagnitude(FScalableFloat(2.f));
+	InheritableOwnedTagsContainer.Added.AddTag(FAuraGameplayTags::Get().Effects_HitReact);
+}
+
