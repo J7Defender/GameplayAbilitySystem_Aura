@@ -4,6 +4,11 @@
 
 #include "CoreMinimal.h"
 #include "GameplayTagContainer.h"
+#include "NativeGameplayTags.h"
+
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Aura_Damage_Ice);
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Aura_Effects_HitReact);
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(TAG_Aura_GameplayCue_FrostNova_Chill);
 
 /**
  * AuraGameplayTags
@@ -69,6 +74,7 @@ public:
 	TMap<FGameplayTag, FGameplayTag> DamageTypesToResistances;
 
 	FGameplayTag Effects_HitReact;
+	FGameplayTag GameplayCue_FrostNova_Chill;
 private:
     static FAuraGameplayTags GameplayTags;
 };

@@ -6,6 +6,10 @@
 
 FAuraGameplayTags FAuraGameplayTags::GameplayTags;
 
+UE_DEFINE_GAMEPLAY_TAG_COMMENT(TAG_Aura_Damage_Ice, "Damage.Ice", "Ice Damage Type");
+UE_DEFINE_GAMEPLAY_TAG_COMMENT(TAG_Aura_Effects_HitReact, "Effects.HitReact", "Tag granted when Hit Reacting");
+UE_DEFINE_GAMEPLAY_TAG_COMMENT(TAG_Aura_GameplayCue_FrostNova_Chill, "GameplayCue.FrostNova.Chill", "Frost Nova chill presentation");
+
 void FAuraGameplayTags::InitializeNativeGameplayTags()
 {
 	/*
@@ -140,10 +144,7 @@ void FAuraGameplayTags::InitializeNativeGameplayTags()
 		FName("Damage.Arcane"),
 		FString("Arcane Damage Type")
 		);
-	GameplayTags.Damage_Ice = UGameplayTagsManager::Get().AddNativeGameplayTag(
-		FName("Damage.Ice"),
-		FString("Ice Damage Type")
-		);
+	GameplayTags.Damage_Ice = TAG_Aura_Damage_Ice;
 	GameplayTags.Damage_Physical = UGameplayTagsManager::Get().AddNativeGameplayTag(
 		FName("Damage.Physical"),
 		FString("Physical Damage Type")
@@ -187,10 +188,8 @@ void FAuraGameplayTags::InitializeNativeGameplayTags()
 	 * Effects
 	 */
 
-	GameplayTags.Effects_HitReact = UGameplayTagsManager::Get().AddNativeGameplayTag(
-		FName("Effects.HitReact"),
-		FString("Tag granted when Hit Reacting")
-		);
+	GameplayTags.Effects_HitReact = TAG_Aura_Effects_HitReact;
+	GameplayTags.GameplayCue_FrostNova_Chill = TAG_Aura_GameplayCue_FrostNova_Chill;
 
 	/*
 	 * Abilities

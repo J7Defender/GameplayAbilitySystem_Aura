@@ -4,8 +4,10 @@
 #include "AbilitySystem/AuraAbilitySystemLibrary.h"
 #include "AbilitySystem/AuraAttributeSet.h"
 #include "AbilitySystemBlueprintLibrary.h"
+#include "AbilitySystemComponent.h"
 #include "Character/AuraCharacterBase.h"
 #include "AuraGameplayTags.h"
+#include "GameplayEffectComponents/TargetTagsGameplayEffectComponent.h"
 
 UAuraFrostNovaCost::UAuraFrostNovaCost()
 {
@@ -20,7 +22,7 @@ UAuraFrostNova::UAuraFrostNova()
 {
 	NetExecutionPolicy = EGameplayAbilityNetExecutionPolicy::ServerOnly;
 	CostGameplayEffectClass = UAuraFrostNovaCost::StaticClass();
-	DamageTypes.Add(FAuraGameplayTags::Get().Damage_Ice, FScalableFloat(8.f));
+	DamageTypes.Add(TAG_Aura_Damage_Ice, FScalableFloat(8.f));
 }
 
 void UAuraFrostNova::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
@@ -54,9 +56,14 @@ void UAuraFrostNova::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 			UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Target))
 		{
 			CauseDamage(Target);
-			if (UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Target))
+			if (UAbilitySystemComponent* TargetASC = UAbilitySystemBlueprintLibrary::GetAbilitySystemComponent(Target);
+				TargetASC && !ICombatInterface::Execute_IsDead(Target))
 			{
-				TargetASC->ApplyGameplayEffectToSelf(NewObject<UAuraFrostNovaChill>(this), 1.f, TargetASC->MakeEffectContext());
+				UAbilitySystemComponent* SourceASC = GetAbilitySystemComponentFromActorInfo();
+				FGameplayEffectContextHandle Context = SourceASC->MakeEffectContext();
+				Context.SetAbility(this);
+				const UAuraFrostNovaChill* ChillEffect = GetDefault<UAuraFrostNovaChill>();
+				TargetASC->ApplyGameplayEffectToSelf(ChillEffect, GetAbilityLevel(), Context);
 			}
 		}
 	}
@@ -67,6 +74,12 @@ UAuraFrostNovaChill::UAuraFrostNovaChill()
 {
 	DurationPolicy = EGameplayEffectDurationType::HasDuration;
 	DurationMagnitude = FGameplayEffectModifierMagnitude(FScalableFloat(2.f));
-	InheritableOwnedTagsContainer.Added.AddTag(FAuraGameplayTags::Get().Effects_HitReact);
+	UTargetTagsGameplayEffectComponent* TargetTags = CreateDefaultSubobject<UTargetTagsGameplayEffectComponent>(TEXT("ChillTargetTags"));
+	GEComponents.Add(TargetTags);
+	FInheritedTagContainer GrantedTags;
+	GrantedTags.Added.AddTag(TAG_Aura_Effects_HitReact);
+	TargetTags->SetAndApplyTargetTagChanges(GrantedTags);
+	FGameplayEffectCue& ChillCue = GameplayCues.AddDefaulted_GetRef();
+	ChillCue.GameplayCueTags.AddTag(TAG_Aura_GameplayCue_FrostNova_Chill);
 }
 
