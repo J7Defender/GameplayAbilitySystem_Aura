@@ -4,6 +4,7 @@
 #include "AbilitySystem/AuraAbilitySystemLibrary.h"
 #include "AbilitySystem/AuraAttributeSet.h"
 #include "AbilitySystemBlueprintLibrary.h"
+#include "Character/AuraCharacterBase.h"
 #include "AuraGameplayTags.h"
 
 UAuraFrostNovaCost::UAuraFrostNovaCost()
@@ -33,6 +34,12 @@ void UAuraFrostNova::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 	{
 		EndAbility(Handle, ActorInfo, ActivationInfo, true, true);
 		return;
+	}
+
+	if (AAuraCharacterBase* AuraAvatar = Cast<AAuraCharacterBase>(Avatar))
+	{
+		const FVector EffectLocation = Avatar->GetActorLocation() + FVector(0.f, 0.f, EffectZOffset);
+		AuraAvatar->MulticastPlayFrostNovaPresentation(CastMontage, NovaEffect, CastSound, EffectLocation);
 	}
 
 	TArray<AActor*> Targets;

@@ -2,12 +2,15 @@
 
 
 #include "Character/AuraCharacterBase.h"
+#include "Animation/AnimInstance.h"
+#include "Kismet/GameplayStatics.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraSystem.h"
 #include "AbilitySystemComponent.h"
 #include "AuraGameplayTags.h"
 #include "AbilitySystem/AuraAbilitySystemComponent.h"
 #include "Aura/Aura.h"
 #include "Components/CapsuleComponent.h"
-#include "Kismet/GameplayStatics.h"
 
 AAuraCharacterBase::AAuraCharacterBase()
 {
@@ -56,6 +59,25 @@ void AAuraCharacterBase::MulticastHandleDeath_Implementation()
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Dissolve();
 	bDead = true;
+}
+
+void AAuraCharacterBase::MulticastPlayFrostNovaPresentation_Implementation(UAnimMontage* CastMontage,
+	UNiagaraSystem* NovaEffect, USoundBase* CastSound, FVector EffectLocation)
+{
+	if (GetNetMode() == NM_DedicatedServer) return;
+
+	if (IsValid(CastMontage) && GetMesh() && GetMesh()->GetAnimInstance())
+	{
+		GetMesh()->GetAnimInstance()->Montage_Play(CastMontage);
+	}
+	if (IsValid(NovaEffect))
+	{
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, NovaEffect, EffectLocation);
+	}
+	if (IsValid(CastSound))
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, CastSound, EffectLocation);
+	}
 }
 
 void AAuraCharacterBase::BeginPlay()

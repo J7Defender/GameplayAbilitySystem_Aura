@@ -7,6 +7,10 @@
 #include "GameplayEffect.h"
 #include "AuraFrostNova.generated.h"
 
+class UNiagaraSystem;
+class USoundBase;
+class UAnimMontage;
+
 UCLASS()
 class AURA_API UAuraFrostNovaCost : public UGameplayEffect
 {
@@ -29,6 +33,18 @@ public:
 protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Frost Nova", meta = (ClampMin = "0.0"))
 	float FrostNovaRadius = 400.f;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Frost Nova|Presentation")
+	TObjectPtr<UAnimMontage> CastMontage;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Frost Nova|Presentation")
+	TObjectPtr<UNiagaraSystem> NovaEffect;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Frost Nova|Presentation")
+	TObjectPtr<USoundBase> CastSound;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Frost Nova|Presentation")
+	float EffectZOffset = 0.f;
 };
 UCLASS()
 class AURA_API UAuraFrostNovaChill : public UGameplayEffect
