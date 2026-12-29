@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/HUD.h"
+#include "TimerManager.h"
 #include "AuraHUD.generated.h"
 
 class UAttributeMenuWidgetController;
@@ -27,9 +28,13 @@ public:
 	void InitOverlay(APlayerController* PC, APlayerState* PS, UAbilitySystemComponent* ASC, UAttributeSet* AS);
 
 protected:
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 
 private:
+	void PrintFrostNovaCooldown();
+
+	FTimerHandle FrostNovaCooldownTimer;
 
 	UPROPERTY()
 	TObjectPtr<UAuraUserWidget>  OverlayWidget;	

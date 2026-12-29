@@ -23,6 +23,26 @@ UAuraFrostNova::UAuraFrostNova()
 	NetExecutionPolicy = EGameplayAbilityNetExecutionPolicy::ServerOnly;
 	CostGameplayEffectClass = UAuraFrostNovaCost::StaticClass();
 	DamageTypes.Add(TAG_Aura_Damage_Ice, FScalableFloat(8.f));
+	DisplayName = NSLOCTEXT("AuraAbilities", "FrostNovaName", "Frost Nova");
+	Description = NSLOCTEXT("AuraAbilities", "FrostNovaDescription", "Release a wave of ice that damages nearby enemies and chills survivors.");
+}
+
+void UAuraFrostNova::GetDisplayInfo(int32 Level, FAuraAbilityDisplayInfo& OutInfo) const
+{
+	Super::GetDisplayInfo(Level, OutInfo);
+	OutInfo.Radius = FrostNovaRadius;
+	GetDefault<UAuraFrostNovaChill>()->DurationMagnitude.GetStaticMagnitudeIfPossible(Level, OutInfo.ChillDuration);
+	FFormatNamedArguments Args;
+	Args.Add(TEXT("Name"), OutInfo.DisplayName);
+	Args.Add(TEXT("Description"), OutInfo.Description);
+	Args.Add(TEXT("Level"), FText::AsNumber(Level));
+	Args.Add(TEXT("Damage"), FText::AsNumber(OutInfo.DamageByType.FindRef(TAG_Aura_Damage_Ice)));
+	Args.Add(TEXT("Mana"), OutInfo.bManaCostKnown ? FText::AsNumber(OutInfo.ManaCost) : NSLOCTEXT("AuraAbilities", "VariableMana", "Variable"));
+	Args.Add(TEXT("Cooldown"), OutInfo.bCooldownKnown ? FText::AsNumber(OutInfo.Cooldown) : NSLOCTEXT("AuraAbilities", "VariableCooldown", "Variable"));
+	Args.Add(TEXT("Radius"), FText::AsNumber(OutInfo.Radius / 100.f));
+	Args.Add(TEXT("Chill"), FText::AsNumber(OutInfo.ChillDuration));
+	OutInfo.Tooltip = FText::Format(NSLOCTEXT("AuraAbilities", "FrostNovaTooltip",
+		"{Name} - Level {Level}\n{Description}\nBase ice damage: {Damage}\nMana cost: {Mana}\nCooldown (s): {Cooldown}\nRadius (m): {Radius}\nChill (s): {Chill}"), Args);
 }
 
 void UAuraFrostNova::ActivateAbility(const FGameplayAbilitySpecHandle Handle,

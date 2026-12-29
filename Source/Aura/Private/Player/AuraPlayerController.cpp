@@ -11,6 +11,8 @@
 #include "AbilitySystem/AuraAbilitySystemComponent.h"
 #include "Components/SplineComponent.h"
 #include "Input/AuraInputComponent.h"
+#include "Input/AuraInputConfig.h"
+#include "Engine/LocalPlayer.h"
 #include "Interaction/EnemyInterface.h"
 #include "GameFramework/Character.h"
 #include "UI/Widget/DamageTextComponent.h"
@@ -19,6 +21,17 @@ AAuraPlayerController::AAuraPlayerController()
 {
 	bReplicates = true;
 	Spline = CreateDefaultSubobject<USplineComponent>("Spline");
+}
+
+FText AAuraPlayerController::GetAbilityInputLabel(const FGameplayTag& InputTag) const
+{
+	if (!InputConfig || !InputTag.IsValid()) return FText::GetEmpty();
+	const UInputAction* Action = InputConfig->FindAbilityInputActionForTag(InputTag);
+	const ULocalPlayer* LocalPlayer = GetLocalPlayer();
+	const UEnhancedInputLocalPlayerSubsystem* Subsystem = LocalPlayer ? LocalPlayer->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>() : nullptr;
+	if (!Action || !Subsystem) return FText::GetEmpty();
+	const TArray<FKey> Keys = Subsystem->QueryKeysMappedToAction(Action);
+	return Keys.IsEmpty() ? FText::GetEmpty() : Keys[0].GetDisplayName();
 }
 
 void AAuraPlayerController::PlayerTick(float DeltaTime)

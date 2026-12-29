@@ -18,6 +18,7 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	void CauseDamage(AActor* TargetActor);
+	virtual void GetDisplayInfo(int32 Level, FAuraAbilityDisplayInfo& OutInfo) const override;
 protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)

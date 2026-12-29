@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "AbilitySystemComponent.h"
+#include "AbilitySystem/Abilities/AuraGameplayAbility.h"
 #include "AuraAbilitySystemComponent.generated.h"
 
 DECLARE_MULTICAST_DELEGATE_OneParam(FEffectAssetTags, const FGameplayTagContainer& /*AssetTags*/);
@@ -24,6 +25,7 @@ public:
 
 	void AbilityInputTagHeld(const FGameplayTag& InputTag);
 	void AbilityInputTagReleased(const FGameplayTag& InputTag);
+	bool GetAbilityDisplayInfo(TSubclassOf<UAuraGameplayAbility> AbilityClass, FAuraAbilityDisplayInfo& OutInfo) const;
 protected:
 
 	UFUNCTION(Client, Reliable)

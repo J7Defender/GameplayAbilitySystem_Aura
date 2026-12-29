@@ -25,6 +25,7 @@ class AURA_API UAuraFrostNova : public UAuraDamageGameplayAbility
 	GENERATED_BODY()
 public:
 	UAuraFrostNova();
+	virtual void GetDisplayInfo(int32 Level, FAuraAbilityDisplayInfo& OutInfo) const override;
 
 	virtual void ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 		const FGameplayAbilityActorInfo* ActorInfo,

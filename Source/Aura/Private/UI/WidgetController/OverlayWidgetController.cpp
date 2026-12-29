@@ -5,6 +5,19 @@
 
 #include "AbilitySystem/AuraAbilitySystemComponent.h"
 #include "AbilitySystem/AuraAttributeSet.h"
+#include "Player/AuraPlayerController.h"
+
+bool UOverlayWidgetController::GetAbilityDisplayInfo(TSubclassOf<UAuraGameplayAbility> AbilityClass, FAuraAbilityDisplayInfo& OutInfo) const
+{
+	const UAuraAbilitySystemComponent* AuraASC = Cast<UAuraAbilitySystemComponent>(AbilitySystemComponent);
+	OutInfo = FAuraAbilityDisplayInfo();
+	if (!AuraASC || !AuraASC->GetAbilityDisplayInfo(AbilityClass, OutInfo)) return false;
+	if (const AAuraPlayerController* AuraPC = Cast<AAuraPlayerController>(PlayerController))
+	{
+		OutInfo.InputLabel = AuraPC->GetAbilityInputLabel(OutInfo.InputTag);
+	}
+	return true;
+}
 
 void UOverlayWidgetController::BroadcastInitialValues()
 {
