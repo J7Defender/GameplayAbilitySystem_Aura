@@ -32,7 +32,11 @@ protected:
 
 
 private:
+	void ShowControlsGuide(APlayerController* PC);
 	void PrintFrostNovaCooldown();
+
+	UPROPERTY(Transient)
+	TObjectPtr<UAuraUserWidget> ControlsGuide;
 
 	FTimerHandle FrostNovaCooldownTimer;
 
